@@ -2,165 +2,125 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { navMenus } from "@/lib/data";
 
-const topTabs = ["Buy", "Rent", "Sell", "Home Loans", "Home Interiors", "Advice"];
+const navigation = [
+  { label: "Buy", href: "/properties?type=Buy" },
+  { label: "Rent", href: "/properties?type=Rent" },
+  { label: "New projects", href: "/properties?type=New%20Projects" },
+  { label: "Commercial", href: "/properties?type=Commercial" },
+  { label: "Property advice", href: "/#popular-searches" },
+];
 
-const cities = ["Bangalore", "Mumbai", "Hyderabad", "Pune", "New Delhi", "Chennai", "Gurgaon", "Noida", "Kolkata", "Ahmedabad"];
-
-const nearby = ["Udupi", "Mangalore", "Belgaum", "Mysore"];
+const cities = ["Bangalore", "Mumbai", "Hyderabad", "Pune", "New Delhi", "Chennai", "Gurgaon", "Noida"];
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [cityOpen, setCityOpen] = useState(false);
-  const [city, setCity] = useState("Bangalore");
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-50">
-      {/* Red bar */}
-      <div className="h-12 bg-brand">
-        <div className="container-mb flex h-12 items-center">
-          <button
-            className="mr-1 grid size-8 place-items-center text-white lg:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-
-          <div className="mr-6 shrink-0">
-            <Logo light />
-          </div>
-
-          <div className="relative">
-            <button
-              onClick={() => setCityOpen((v) => !v)}
-              className="flex items-center gap-1 px-2 text-[14px] font-semibold text-white"
-            >
-              {city}
-              <ChevronDown className="size-3.5" />
-            </button>
-            {cityOpen && (
-              <div className="absolute left-0 top-full z-50 mt-2 w-[520px] rounded-lg border border-[#d7d7d7] bg-white p-4 shadow-[0_3px_9px_rgba(48,48,48,.2)]">
-                <div className="grid grid-cols-2 gap-x-6">
-                  <div>
-                    <p className="mb-1 flex items-center gap-1 text-[18px] text-ink"><MapPin className="size-4" /> Nearby Cities</p>
-                    <div className="mt-2 grid grid-cols-2 gap-x-4">
-                      {nearby.map((c) => (
-                        <button key={c} onClick={() => { setCity(c); setCityOpen(false); }} className="py-0.5 text-left text-[12px] text-ink hover:text-brand">
-                          {c}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="mb-1 text-[18px] text-ink">Popular Cities</p>
-                    <div className="mt-2 grid grid-cols-2 gap-x-4">
-                      {cities.map((c) => (
-                        <button key={c} onClick={() => { setCity(c); setCityOpen(false); }} className={`py-0.5 text-left text-[12px] hover:text-brand ${city === c ? "font-semibold text-brand" : "text-ink"}`}>
-                          {c}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="ml-auto flex h-12 items-center">
-            <Link href="/#prime" className="hidden h-full w-[120px] items-center justify-center text-[14px] font-semibold text-gold hover:underline lg:flex">
-              AS Prime
-            </Link>
-            <div className="hidden h-full w-[100px] items-center justify-center lg:flex">
-              <Link href="/#login" className="text-[14px] text-white hover:underline">Login</Link>
-            </div>
-            <div className="flex h-full w-[175px] items-center">
-              <Link
-                href="/post-property"
-                className="flex w-[175px] items-center justify-between rounded-2xl bg-white px-4 py-2 text-[14px] font-medium text-ink shadow-sm transition hover:shadow-[0_3px_9px_rgba(48,48,48,.2)]"
-              >
-                <span className="whitespace-nowrap">Post Property</span>
-                <span className="rounded-lg bg-gold px-2 py-0.5 text-[10px] font-semibold text-ink">FREE</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* White tab bar */}
-      <div className="border-b border-[#e8e8e8] bg-white">
-        <div className="container-mb flex h-10 items-center">
-          <nav className="no-scrollbar flex h-10 items-stretch overflow-x-auto">
-            {topTabs.map((tab) => {
-              const menu = navMenus[tab];
-              return (
-                <div
-                  key={tab}
-                  className="relative flex items-stretch"
-                  onMouseEnter={() => setOpenMenu(tab)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                >
-                  <button
-                    className={`flex items-center gap-1 whitespace-nowrap border-b-2 px-3 text-[15px] transition ${
-                      openMenu === tab ? "border-brand text-brand" : "border-transparent text-ink hover:text-brand"
-                    }`}
+    <header className="sticky top-0 z-50 border-b border-hairline bg-white">
+      <div className="container-mb flex h-[68px] items-center justify-between gap-4">
+        <div className="flex items-center gap-6">
+          <Logo />
+          <details className="group relative hidden sm:block">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-ink-soft transition hover:bg-surface hover:text-ink">
+              <MapPin className="size-4 text-brand" />
+              Explore cities
+              <ChevronDown className="size-3.5 transition group-open:rotate-180" />
+            </summary>
+            <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-hairline bg-white p-3 shadow-xl">
+              <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">Popular locations</p>
+              <div className="grid grid-cols-2 gap-1">
+                {cities.map((city) => (
+                  <Link
+                    key={city}
+                    href={`/properties?q=${encodeURIComponent(city)}`}
+                    className="rounded-lg px-2 py-2 text-sm text-ink transition hover:bg-brand-light hover:text-brand"
                   >
-                    {tab}
-                    <ChevronDown className="size-3.5" />
-                  </button>
-                  {menu && openMenu === tab && (
-                    <div className="absolute left-0 top-full z-50 w-[640px] rounded-b-lg border border-[#e8e8e8] bg-white p-5 shadow-[0_3px_9px_rgba(48,48,48,.2)]">
-                      <div className="grid grid-cols-3 gap-5">
-                        {menu.map((col) => (
-                          <div key={col.heading}>
-                            <p className="mb-2 text-[13px] font-semibold text-ink">{col.heading}</p>
-                            <ul>
-                              {col.items.map((it) => (
-                                <li key={it}>
-                                  <Link href={`/properties?q=${encodeURIComponent(it)}`} className="block py-0.5 text-[13px] text-ink-soft hover:text-brand">
-                                    {it}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-            <Link href="/#help" className="flex items-center whitespace-nowrap px-3 text-[15px] text-ink hover:text-brand">
-              Help
-            </Link>
-          </nav>
+                    {city}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </details>
         </div>
+
+        <div className="hidden items-center gap-5 sm:flex">
+          <Link href="/#login" className="text-sm font-medium text-ink-soft transition hover:text-brand">
+            Sign in
+          </Link>
+          <Link
+            href="/post-property"
+            className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          >
+            Post property <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] uppercase">Free</span>
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="grid size-10 place-items-center rounded-lg border border-hairline text-ink sm:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
       </div>
+
+      <nav className="hidden border-t border-hairline sm:block" aria-label="Main navigation">
+        <div className="container-mb flex h-11 items-center gap-7">
+          {navigation.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="text-[13px] font-medium text-ink-soft transition hover:text-brand"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/properties"
+            className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-ink-soft transition hover:text-brand"
+          >
+            Browse all <ArrowUpRight className="size-3.5" />
+          </Link>
+        </div>
+      </nav>
 
       {mobileOpen && (
-        <div className="max-h-[70vh] overflow-y-auto border-b border-border bg-white px-4 py-3 lg:hidden">
-          <div className="mb-2 flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
-            <MapPin className="size-4 text-brand" />
-            <select value={city} onChange={(e) => setCity(e.target.value)} className="w-full bg-transparent font-medium outline-none">
-              {cities.map((c) => <option key={c}>{c}</option>)}
-            </select>
-          </div>
-          <div className="grid grid-cols-2 gap-0.5">
-            {[...topTabs, "New Projects", "PG", "Plot", "Commercial"].map((t) => (
-              <Link key={t} href={`/properties?type=${encodeURIComponent(t)}`} onClick={() => setMobileOpen(false)} className="rounded px-2 py-2 text-sm font-medium text-ink hover:bg-brand-light hover:text-brand">
-                {t}
+        <nav className="border-t border-hairline bg-white px-4 py-3 sm:hidden" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-lg px-3 py-3 text-sm font-medium text-ink hover:bg-surface"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <div className="my-2 grid grid-cols-2 gap-1 border-t border-hairline pt-3">
+            {cities.slice(0, 4).map((city) => (
+              <Link
+                key={city}
+                href={`/properties?q=${encodeURIComponent(city)}`}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-surface"
+              >
+                {city}
               </Link>
             ))}
           </div>
-          <Link href="/post-property" onClick={() => setMobileOpen(false)} className="mt-2 block rounded-lg bg-brand py-2.5 text-center text-sm font-bold text-white">
-            Post Property FREE
+          <Link
+            href="/post-property"
+            onClick={() => setMobileOpen(false)}
+            className="mt-2 block rounded-full bg-brand px-4 py-3 text-center text-sm font-semibold text-white"
+          >
+            Post property for free
           </Link>
-        </div>
+        </nav>
       )}
     </header>
   );

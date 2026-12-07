@@ -62,42 +62,42 @@
   --card-foreground: #303030;
   --popover: #ffffff;
   --popover-foreground: #303030;
-  --primary: #d8232a;
+  --primary: #176b5b;
   --primary-foreground: #ffffff;
   --secondary: #f5f5f5;
   --secondary-foreground: #303030;
   --muted: #f5f5f5;
   --muted-foreground: #606060;
-  --accent: #fdf0f0;
-  --accent-foreground: #d8232a;
-  --destructive: #d8232a;
+  --accent: #e8f2ed;
+  --accent-foreground: #176b5b;
+  --destructive: #bd5a42;
   --border: #e8e8e8;
   --input: #e8e8e8;
-  --ring: #d8232a;
-  --chart-1: #d8232a;
-  --chart-2: #009681;
-  --chart-3: #ffc72c;
-  --chart-4: #00c1d4;
+  --ring: #176b5b;
+  --chart-1: #176b5b;
+  --chart-2: #d28b5c;
+  --chart-3: #87a88f;
+  --chart-4: #557a8c;
   --chart-5: #606060;
   --sidebar: #ffffff;
   --sidebar-foreground: #303030;
-  --sidebar-primary: #d8232a;
+  --sidebar-primary: #176b5b;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f5f5;
+  --sidebar-accent: #e8f2ed;
   --sidebar-accent-foreground: #303030;
   --sidebar-border: #e8e8e8;
-  --sidebar-ring: #d8232a;
+  --sidebar-ring: #176b5b;
 
-  --brand: #d8232a;
-  --brand-dark: #c31f25;
-  --brand-deep: #8c1418;
-  --brand-light: #fbe9e9;
-  --ink: #303030;
-  --ink-soft: #606060;
-  --gold: #ffc72c;
-  --teal: #009681;
-  --surface: #f5f5f5;
-  --hairline: #e8e8e8;
+  --brand: #176b5b;
+  --brand-dark: #105648;
+  --brand-deep: #103f38;
+  --brand-light: #e8f2ed;
+  --ink: #20302b;
+  --ink-soft: #66746d;
+  --gold: #dfaa61;
+  --teal: #438d78;
+  --surface: #f5f7f3;
+  --hairline: #e3e9e3;
 }
 
 .dark {
@@ -107,18 +107,18 @@
   --card-foreground: #f5f5f5;
   --popover: #242424;
   --popover-foreground: #f5f5f5;
-  --primary: #d8232a;
+  --primary: #6fb5a1;
   --primary-foreground: #ffffff;
   --secondary: #2e2e2e;
   --secondary-foreground: #f5f5f5;
   --muted: #2e2e2e;
   --muted-foreground: #a0a0a0;
-  --accent: #3a2222;
-  --accent-foreground: #ff8a8f;
-  --destructive: #d8232a;
+  --accent: #243d35;
+  --accent-foreground: #a6d7c7;
+  --destructive: #db8d72;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #d8232a;
+  --ring: #6fb5a1;
 }
 
 @layer base {

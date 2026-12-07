@@ -32,8 +32,7 @@ export function SiteFooter() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="mt-3 max-w-xs text-[12px] leading-relaxed text-ink-soft">
-              India&apos;s trusted real estate marketplace. Discover verified homes,
-              projects and expert advice — all in one place.
+              Explore homes, compare your options, and take the next step at your own pace.
             </p>
             <div className="mt-4 flex gap-1.5">
               {social.map((Icon, i) => (

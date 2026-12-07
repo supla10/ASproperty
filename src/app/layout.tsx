@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Real Estate | Property in India | Buy/Sale/Rent Properties | AS Properties",
+  title: "AS Properties | Find a place that feels like home",
   description:
-    "AS Properties is India's trusted real estate marketplace. Explore 15 lakh+ verified properties for sale and rent, new projects, home loans and interiors.",
+    "Explore homes for sale and rent across India, compare property details, and connect with listing owners through AS Properties.",
   keywords: [
     "real estate",
     "property for sale",

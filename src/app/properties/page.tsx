@@ -23,6 +23,8 @@ export default async function PropertiesPage({
       initialQuery={pick(sp.q)}
       initialCategory={pick(sp.type)}
       initialOwner={pick(sp.owner) === "true"}
+      initialPropertyType={pick(sp.ptype)}
+      initialBudget={pick(sp.budget)}
     />
   );
 }

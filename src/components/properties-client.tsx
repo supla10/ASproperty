@@ -26,17 +26,25 @@ export function PropertiesClient({
   initialQuery,
   initialCategory,
   initialOwner,
+  initialPropertyType,
+  initialBudget,
 }: {
   initialQuery: string;
   initialCategory: string;
   initialOwner: boolean;
+  initialPropertyType: string;
+  initialBudget: string;
 }) {
   const [category, setCategory] = useState(
     categories.includes(initialCategory) ? initialCategory : "Buy"
   );
   const [query, setQuery] = useState(initialQuery);
-  const [types, setTypes] = useState<string[]>([]);
-  const [budget, setBudget] = useState("");
+  const [types, setTypes] = useState<string[]>(
+    typeFilters.includes(initialPropertyType) ? [initialPropertyType] : []
+  );
+  const [budget, setBudget] = useState(
+    budgetOptions.includes(initialBudget) ? initialBudget : ""
+  );
   const [furnishing, setFurnishing] = useState<string[]>([]);
   const [ownerOnly, setOwnerOnly] = useState(initialOwner);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
