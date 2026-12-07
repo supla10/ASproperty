@@ -1,162 +1,230 @@
-import { ArrowRight, BadgeCheck, MapPin, Phone, Star } from "lucide-react";
-import { site } from "@/lib/site";
+"use client";
+
+import { useState } from "react";
+import { Search, MapPin, Building2, Home, Warehouse, TrendingUp } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const popularLocations = [
+  "Mumbai", "Delhi NCR", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Kolkata", "Ahmedabad"
+];
+
+const propertyTypes = [
+  { value: "residential-apartment", label: "Residential Apartment", icon: Building2 },
+  { value: "independent-house", label: "Independent House/Villa", icon: Home },
+  { value: "residential-land", label: "Residential Land", icon: Warehouse },
+  { value: "commercial-office", label: "Commercial Office", icon: TrendingUp },
+];
 
 export function Hero() {
+  const [activeTab, setActiveTab] = useState("buy");
+  
   return (
-    <section id="home" className="relative overflow-hidden bg-cream">
-      <div className="pointer-events-none absolute inset-0 grain opacity-70" />
-      <div className="pointer-events-none absolute -left-32 top-20 size-[26rem] rounded-full bg-gold/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
-          <div className="fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              <MapPin className="size-3.5 text-gold" />
-              Karanjade · Panvel · Navi Mumbai
-            </span>
-
-            <h1 className="mt-6 font-display text-[2.7rem] font-semibold leading-[1.04] text-brand text-balance sm:text-6xl lg:text-[4.1rem]">
-              Find the home
-              <br />
-              you&apos;ve been
-              <span className="relative ml-2 inline-block whitespace-nowrap italic text-gold">
-                dreaming of.
-                <svg
-                  aria-hidden
-                  viewBox="0 0 200 12"
-                  className="absolute -bottom-1 left-0 h-2.5 w-full text-gold/50"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M2 8C40 3 80 2 120 5c30 2 50 3 78 1"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+    <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 py-16">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
+              Find Your Dream Property
             </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg">
-              Verified 1, 2 and 3 BHK homes in Karanjade and Panvel — personally
-              inspected, fairly priced and explained without the jargon. Buying,
-              selling or renting, we walk with you from first visit to handover.
+            <p className="text-lg text-white/90">
+              Search from thousands of properties across India
             </p>
+          </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#properties"
-                className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-cream shadow-[0_18px_40px_-20px_rgba(6,42,32,0.9)] transition-all hover:-translate-y-0.5 hover:bg-brand-dark"
-              >
-                Explore properties
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <a
-                href={`tel:${site.phoneRaw}`}
-                className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/50 px-6 py-3.5 text-sm font-semibold text-brand transition-colors hover:bg-white"
-              >
-                <Phone className="size-4 text-gold" />
-                {site.phoneDisplay}
-              </a>
-            </div>
+          {/* Search Card */}
+          <div className="bg-white rounded-xl shadow-2xl p-6">
+            {/* Tabs */}
+            <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveTab}>
+              <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-6">
+                <TabsTrigger value="buy" className="text-base font-semibold">Buy</TabsTrigger>
+                <TabsTrigger value="rent" className="text-base font-semibold">Rent</TabsTrigger>
+                <TabsTrigger value="sell" className="text-base font-semibold">Sell</TabsTrigger>
+              </TabsList>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2.5">
-                  {["RP", "AS", "PN", "MK"].map((initials, i) => (
-                    <span
-                      key={initials}
-                      className="grid size-9 place-items-center rounded-full border-2 border-cream bg-brand text-[0.6rem] font-bold text-cream"
-                      style={{ backgroundColor: i % 2 ? "#14503d" : "#0b3b2e" }}
+              <TabsContent value="buy" className="space-y-6">
+                <SearchForm type="buy" />
+              </TabsContent>
+              
+              <TabsContent value="rent" className="space-y-6">
+                <SearchForm type="rent" />
+              </TabsContent>
+              
+              <TabsContent value="sell" className="space-y-6">
+                <div className="text-center py-8">
+                  <h3 className="text-2xl font-bold mb-3">Post Your Property for FREE</h3>
+                  <p className="text-gray-600 mb-6">List your property and get genuine leads</p>
+                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                    Post Property Free
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
+
+            {/* Property Type Quick Links */}
+            <div className="mt-6 pt-6 border-t">
+              <p className="text-sm font-semibold text-gray-700 mb-3">Popular Property Types:</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {propertyTypes.map((type) => {
+                  const Icon = type.icon;
+                  return (
+                    <button
+                      key={type.value}
+                      className="flex items-center gap-2 p-3 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 transition-all text-left"
                     >
-                      {initials}
-                    </span>
-                  ))}
-                </div>
-                <div>
-                  <div className="flex items-center gap-0.5 text-gold">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-xs font-medium text-ink/60">
-                    Trusted by 500+ families
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-ink/60">
-                <BadgeCheck className="size-4 text-brand" />
-                Every listing personally verified
+                      <Icon className="h-5 w-5 text-blue-600 flex-shrink-0" />
+                      <span className="text-sm font-medium text-gray-700">{type.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          <div className="fade-up-delay relative">
-            <div className="absolute -inset-3 hidden rounded-[2.6rem] border border-gold/30 sm:block" />
-            <div className="relative overflow-hidden rounded-[2rem] bg-brand-dark shadow-[0_30px_80px_-40px_rgba(6,42,32,0.8)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
-                alt="Modern residential building in Panvel with landscaped entrance"
-                className="h-[24rem] w-full object-cover sm:h-[30rem] lg:h-[34rem]"
-                fetchPriority="high"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-brand-dark/10 to-transparent" />
-
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-2xl border border-white/15 bg-brand-dark/60 p-4 backdrop-blur-md sm:inset-x-5 sm:bottom-5">
-                <div>
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-soft">
-                    Featured this week
-                  </p>
-                  <p className="mt-1 font-display text-xl font-semibold text-cream">
-                    Sai Residency · 2 BHK
-                  </p>
-                  <p className="text-xs text-cream/70">
-                    Karanjade, Panvel · 980 sq.ft
-                  </p>
-                </div>
-                <div className="shrink-0 text-right">
-                  <p className="text-[0.65rem] uppercase tracking-wider text-cream/60">
-                    Starting
-                  </p>
-                  <p className="font-display text-2xl font-semibold text-gold">
-                    ₹71.5 L
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -left-3 top-6 hidden rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur sm:block lg:-left-8">
-              <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-ink/50">
-                Ready to move
-              </p>
-              <p className="mt-0.5 font-display text-lg font-semibold text-brand">
-                1 BHK from ₹47 L
-              </p>
+          {/* Popular Locations */}
+          <div className="mt-6 text-center">
+            <p className="text-white/90 mb-3 font-medium">Popular Locations:</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {popularLocations.map((location) => (
+                <button
+                  key={location}
+                  className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all"
+                >
+                  {location}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
-      </div>
-
-      <div className="relative border-y border-brand/10 bg-sand/60">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-brand/10 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {[
-            { value: "500+", label: "Families settled" },
-            { value: "150+", label: "Properties closed" },
-            { value: "12+", label: "Years in Panvel" },
-            { value: "100%", label: "Verified listings" },
-          ].map((stat) => (
-            <div key={stat.label} className="px-2 py-5 text-center sm:py-6">
-              <p className="font-display text-2xl font-semibold text-brand sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-ink/55">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function SearchForm({ type }: { type: string }) {
+  return (
+    <div className="space-y-4">
+      {/* Main Search Row */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+        {/* Location Input - Larger */}
+        <div className="md:col-span-5">
+          <div className="relative">
+            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Input
+              type="text"
+              placeholder="Enter City, Locality, Project"
+              className="pl-10 h-12 text-base"
+            />
+          </div>
+        </div>
+
+        {/* Property Type */}
+        <div className="md:col-span-3">
+          <Select defaultValue="all">
+            <SelectTrigger className="h-12 text-base">
+              <SelectValue placeholder="Property Type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Properties</SelectItem>
+              <SelectItem value="apartment">Apartment</SelectItem>
+              <SelectItem value="house">Independent House</SelectItem>
+              <SelectItem value="villa">Villa</SelectItem>
+              <SelectItem value="plot">Plot/Land</SelectItem>
+              <SelectItem value="commercial">Commercial</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Budget Range */}
+        <div className="md:col-span-3">
+          <Select defaultValue="any">
+            <SelectTrigger className="h-12 text-base">
+              <SelectValue placeholder="Budget" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="any">Any Budget</SelectItem>
+              <SelectItem value="0-25">Under ₹25 Lac</SelectItem>
+              <SelectItem value="25-50">₹25 Lac - ₹50 Lac</SelectItem>
+              <SelectItem value="50-75">₹50 Lac - ₹75 Lac</SelectItem>
+              <SelectItem value="75-100">₹75 Lac - ₹1 Cr</SelectItem>
+              <SelectItem value="100+">Above ₹1 Cr</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Search Button */}
+        <div className="md:col-span-1">
+          <Button className="w-full h-12 bg-blue-600 hover:bg-blue-700">
+            <Search className="h-5 w-5" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Additional Filters */}
+      <div className="flex flex-wrap gap-3">
+        <Select defaultValue="any-bhk">
+          <SelectTrigger className="w-36">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any-bhk">Any BHK</SelectItem>
+            <SelectItem value="1">1 BHK</SelectItem>
+            <SelectItem value="2">2 BHK</SelectItem>
+            <SelectItem value="3">3 BHK</SelectItem>
+            <SelectItem value="4">4 BHK</SelectItem>
+            <SelectItem value="5">5+ BHK</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select defaultValue="any-furnish">
+          <SelectTrigger className="w-40">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any-furnish">Any Furnishing</SelectItem>
+            <SelectItem value="furnished">Furnished</SelectItem>
+            <SelectItem value="semi">Semi-Furnished</SelectItem>
+            <SelectItem value="unfurnished">Unfurnished</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select defaultValue="any-status">
+          <SelectTrigger className="w-44">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any-status">Construction Status</SelectItem>
+            <SelectItem value="ready">Ready to Move</SelectItem>
+            <SelectItem value="under">Under Construction</SelectItem>
+            <SelectItem value="new">New Launch</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select defaultValue="any-posted">
+          <SelectTrigger className="w-36">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any-posted">Posted By</SelectItem>
+            <SelectItem value="owner">Owner</SelectItem>
+            <SelectItem value="dealer">Dealer</SelectItem>
+            <SelectItem value="builder">Builder</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Button variant="outline" className="ml-auto">
+          More Filters
+        </Button>
+      </div>
+    </div>
   );
 }

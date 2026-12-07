@@ -1,59 +1,64 @@
-import { Quote, Star } from "lucide-react";
-import { testimonials } from "@/lib/site";
+import { Star } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+const testimonials = [
+  {
+    name: "Rajesh Kumar",
+    role: "Property Buyer",
+    image: "https://i.pravatar.cc/150?img=12",
+    rating: 5,
+    text: "Found my dream apartment in just 2 weeks! The process was smooth and the team was very supportive throughout."
+  },
+  {
+    name: "Priya Sharma",
+    role: "Property Owner",
+    image: "https://i.pravatar.cc/150?img=5",
+    rating: 5,
+    text: "Listed my property for free and got genuine buyer leads within days. Highly recommended!"
+  },
+  {
+    name: "Amit Patel",
+    role: "First Time Buyer",
+    image: "https://i.pravatar.cc/150?img=33",
+    rating: 5,
+    text: "The home loan assistance was excellent. Got the best rates and the documentation was hassle-free."
+  }
+];
 
 export function Testimonials() {
   return (
-    <section className="bg-sand/70 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              In their words
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-brand sm:text-[2.6rem]">
-              The best part of our job? The handovers.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm text-ink/60">
-            Real families, real keys. A few words from people who started exactly
-            where you are today.
-          </p>
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-3">What Our Customers Say</h2>
+          <p className="text-gray-600">Don&apos;t just take our word for it</p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
-            <figure
-              key={testimonial.name}
-              className="relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[0_20px_60px_-45px_rgba(6,42,32,0.7)]"
-            >
-              <Quote className="absolute right-5 top-5 size-8 text-gold/25" />
-              <div className="flex items-center gap-0.5 text-gold">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-3.5 fill-current" />
+            <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
+              <div className="flex gap-1 mb-4">
+                {[...Array(testimonial.rating)].map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
-              <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-ink/75">
-                “{testimonial.quote}”
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
-                <span className="grid size-10 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-gold">
-                  {testimonial.name
-                    .split(" ")
-                    .map((part) => part[0])
-                    .slice(0, 2)
-                    .join("")}
-                </span>
+
+              <p className="text-gray-700 mb-6 italic">
+                &quot;{testimonial.text}&quot;
+              </p>
+
+              <div className="flex items-center gap-3">
+                <Avatar>
+                  <AvatarImage src={testimonial.image} alt={testimonial.name} />
+                  <AvatarFallback>{testimonial.name[0]}</AvatarFallback>
+                </Avatar>
                 <div>
-                  <p className="text-sm font-semibold text-brand">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-xs text-ink/50">{testimonial.detail}</p>
+                  <div className="font-semibold">{testimonial.name}</div>
+                  <div className="text-sm text-gray-600">{testimonial.role}</div>
                 </div>
-                <span className="ml-auto rounded-full bg-brand/5 px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-wide text-brand/60">
-                  0{index + 1}
-                </span>
-              </figcaption>
-            </figure>
+              </div>
+            </Card>
           ))}
         </div>
       </div>

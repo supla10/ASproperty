@@ -1,13 +1,22 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Montserrat, Damion, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const damion = Damion({
+  variable: "--font-damion",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const geistMono = Geist_Mono({
@@ -16,35 +25,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dream Home | Verified 1, 2 & 3 BHK Properties in Karanjade, Panvel",
+  title: "Real Estate | Property in India | Buy/Sale/Rent Properties | AS Properties",
   description:
-    "Dream Home Property Consultants helps you buy, sell and rent verified homes in Karanjade and Panvel, Navi Mumbai. 1 BHK from ₹44 L, 2 BHK from ₹62 L. Call 93265 29527.",
+    "AS Properties is India's trusted real estate marketplace. Explore 15 lakh+ verified properties for sale and rent, new projects, home loans and interiors.",
   keywords: [
-    "property in Karanjade",
-    "flats in Panvel",
-    "1 BHK Karanjade",
-    "2 BHK Panvel",
-    "Dream Home Panvel",
-    "real estate Panvel",
+    "real estate",
+    "property for sale",
+    "property for rent",
+    "flats",
+    "villas",
+    "plots",
+    "AS Properties",
   ],
-  openGraph: {
-    title: "Dream Home | Properties in Karanjade & Panvel",
-    description:
-      "Handpicked, verified 1, 2 and 3 BHK homes in Karanjade and Panvel. Honest advice from a family-run local consultancy.",
-    type: "website",
-    locale: "en_IN",
-    siteName: "Dream Home",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dream Home | Properties in Karanjade & Panvel",
-    description:
-      "Verified homes in Karanjade and Panvel. Talk to Harsha — 93265 29527.",
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: "#0b3b2e",
 };
 
 export default function RootLayout({
@@ -55,12 +47,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${montserrat.variable} ${damion.variable} ${geistMono.variable} antialiased`}
       >
         <TooltipProvider>
           <Toaster />
-          {children}
+          <SiteHeader />
+          <div className="min-h-screen">{children}</div>
+          <SiteFooter />
         </TooltipProvider>
+        <script dangerouslySetInnerHTML={{__html:"setTimeout(()=>{var m=document.querySelector('main');var out=[...m.children].map((c,i)=>i+':'+Math.round(c.getBoundingClientRect().height));document.title=out.join(' ')},1500)"}} />{/* PROBE */}
         {/* WARNING FOR AGENT: DO NOT REMOVE THIS SCRIPT */}
         <Script src="https://cdn.jsdelivr.net/gh/IdeavoAI/ideavo-scripts@latest/scripts/ideavo.min.js" />
       </body>

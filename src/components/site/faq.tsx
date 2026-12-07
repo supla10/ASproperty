@@ -1,79 +1,60 @@
-import { MessageCircle, Phone } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { faqs, site } from "@/lib/site";
 
-export function Faq() {
+const faqs = [
+  {
+    question: "How can I search for properties on your platform?",
+    answer: "Simply use our advanced search filters on the homepage. You can search by location, property type, budget, BHK configuration, and many other parameters to find properties that match your requirements."
+  },
+  {
+    question: "Is there any charge to list my property?",
+    answer: "No, listing your property on Dream Properties is completely free. You can post unlimited properties and get genuine buyer or tenant leads at zero cost."
+  },
+  {
+    question: "How do I know if a property listing is genuine?",
+    answer: "We verify all property listings and owners. Look for the 'Verified' badge on listings. We also have a strict policy against fake listings and regularly monitor all posted properties."
+  },
+  {
+    question: "Can I get home loan assistance?",
+    answer: "Yes! We partner with 40+ leading banks and financial institutions. Our experts help you compare rates, check eligibility, and get the best home loan deals with minimal documentation."
+  },
+  {
+    question: "What is the typical property buying process?",
+    answer: "The process involves: 1) Property search and shortlisting, 2) Site visits, 3) Negotiation and agreement, 4) Documentation and legal verification, 5) Home loan approval (if required), 6) Final payment and registration."
+  },
+  {
+    question: "Do you provide legal assistance for property transactions?",
+    answer: "Yes, we have a team of legal experts who can help you with property documentation, title verification, agreement drafting, and registration processes to ensure a secure transaction."
+  }
+];
+
+export function FAQ() {
   return (
-    <section className="bg-cream py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-            Good to know
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-brand sm:text-[2.6rem]">
-            Questions buyers ask us every week
-          </h2>
-          <p className="mt-4 text-ink/65">
-            Still unsure about something? Ask us directly — we answer on call and
-            WhatsApp every day between 9 AM and 8 PM.
-          </p>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a
-              href={`tel:${site.phoneRaw}`}
-              className="inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-brand transition-colors hover:border-gold"
-            >
-              <span className="grid size-9 place-items-center rounded-full bg-brand/10 text-brand">
-                <Phone className="size-4" />
-              </span>
-              <span>
-                Call us
-                <span className="block text-xs font-normal text-ink/50">
-                  {site.phoneDisplay}
-                </span>
-              </span>
-            </a>
-            <a
-              href={`https://wa.me/${site.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-brand transition-colors hover:border-gold"
-            >
-              <span className="grid size-9 place-items-center rounded-full bg-brand/10 text-brand">
-                <MessageCircle className="size-4" />
-              </span>
-              <span>
-                WhatsApp
-                <span className="block text-xs font-normal text-ink/50">
-                  Usually replies in minutes
-                </span>
-              </span>
-            </a>
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-3">Frequently Asked Questions</h2>
+            <p className="text-gray-600">Everything you need to know about finding your dream property</p>
           </div>
-        </div>
 
-        <Accordion
-          type="single"
-          collapsible
-          defaultValue="faq-0"
-          className="rounded-2xl border border-border bg-card px-5 sm:px-6"
-        >
-          {faqs.map((faq, index) => (
-            <AccordionItem key={faq.q} value={`faq-${index}`}>
-              <AccordionTrigger className="py-5 text-left font-display text-base font-semibold text-brand hover:no-underline sm:text-lg">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="pb-5 text-sm leading-relaxed text-ink/65">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                <AccordionTrigger className="text-left font-semibold">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-600">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   );

@@ -1,393 +1,243 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  Bath,
-  BedDouble,
-  Check,
-  MapPin,
-  Maximize,
-  MessageCircle,
-  Phone,
-  Search,
-  SlidersHorizontal,
-  X,
-} from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { site, properties, type Property } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { Heart, Bed, Bath, Square, MapPin, Star, ChevronRight, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
-const bhkOptions = ["All", "1 BHK", "2 BHK", "3 BHK"] as const;
-const budgetOptions = [
-  { label: "Any budget", min: 0, max: Infinity },
-  { label: "Under ₹50 L", min: 0, max: 50 },
-  { label: "₹50 L – ₹75 L", min: 50, max: 75 },
-  { label: "₹75 L+", min: 75, max: Infinity },
-] as const;
+const propertyData = [
+  {
+    id: 1,
+    title: "Luxury 3 BHK Apartment in Prime Location",
+    location: "Whitefield, Bangalore",
+    price: "₹85 Lacs",
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800",
+    bhk: 3,
+    bathrooms: 2,
+    area: "1450 sq.ft",
+    type: "Apartment",
+    featured: true,
+    readyToMove: true,
+  },
+  {
+    id: 2,
+    title: "Modern 2 BHK Independent House",
+    location: "Electronic City, Bangalore",
+    price: "₹65 Lacs",
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+    bhk: 2,
+    bathrooms: 2,
+    area: "1200 sq.ft",
+    type: "House",
+    featured: false,
+    readyToMove: false,
+  },
+  {
+    id: 3,
+    title: "Spacious 4 BHK Villa with Garden",
+    location: "Sarjapur Road, Bangalore",
+    price: "₹1.2 Cr",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+    bhk: 4,
+    bathrooms: 3,
+    area: "2500 sq.ft",
+    type: "Villa",
+    featured: true,
+    readyToMove: true,
+  },
+  {
+    id: 4,
+    title: "Elegant 3 BHK with Premium Amenities",
+    location: "Indiranagar, Bangalore",
+    price: "₹95 Lacs",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+    bhk: 3,
+    bathrooms: 2,
+    area: "1600 sq.ft",
+    type: "Apartment",
+    featured: false,
+    readyToMove: true,
+  },
+  {
+    id: 5,
+    title: "2 BHK Apartment in Tech Hub",
+    location: "Koramangala, Bangalore",
+    price: "₹72 Lacs",
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+    bhk: 2,
+    bathrooms: 2,
+    area: "1150 sq.ft",
+    type: "Apartment",
+    featured: false,
+    readyToMove: false,
+  },
+  {
+    id: 6,
+    title: "Penthouse with Skyline Views",
+    location: "MG Road, Bangalore",
+    price: "₹2.5 Cr",
+    image: "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=800",
+    bhk: 4,
+    bathrooms: 4,
+    area: "3200 sq.ft",
+    type: "Penthouse",
+    featured: true,
+    readyToMove: true,
+  },
+];
 
-function priceLabel(price: number) {
-  return price >= 100 ? `₹${(price / 100).toFixed(2)} Cr` : `₹${price} L`;
-}
-
-function waLink(property?: Property) {
-  const text = property
-    ? `Hi Dream Home, I'm interested in ${property.title} (${property.bhk} BHK, ${priceLabel(
-        property.price
-      )}) in ${property.location}. Please share more details.`
-    : "Hi Dream Home, I'd like help finding a property in Karanjade / Panvel.";
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-}
+const collections = [
+  { title: "Owner Properties", count: "15,234+", image: "https://images.unsplash.com/photo-1560184897-ae75f418493e?w=600", color: "from-blue-600 to-blue-800" },
+  { title: "Ready to Move", count: "8,452+", image: "https://images.unsplash.com/photo-1571055107559-3e67626fa8be?w=600", color: "from-green-600 to-green-800" },
+  { title: "New Projects", count: "2,156+", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600", color: "from-orange-600 to-orange-800" },
+  { title: "Budget Homes", count: "9,876+", image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600", color: "from-purple-600 to-purple-800" },
+];
 
 export function Properties() {
-  const [query, setQuery] = useState("");
-  const [bhk, setBhk] = useState<(typeof bhkOptions)[number]>("All");
-  const [budget, setBudget] = useState(0);
-  const [selected, setSelected] = useState<Property | null>(null);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const range = budgetOptions[budget];
-    return properties.filter((p) => {
-      const matchesQuery =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.location.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q));
-      const matchesBhk = bhk === "All" || `${p.bhk} BHK` === bhk;
-      const matchesBudget = p.price >= range.min && p.price < range.max;
-      return matchesQuery && matchesBhk && matchesBudget;
-    });
-  }, [query, bhk, budget]);
-
-  const reset = () => {
-    setQuery("");
-    setBhk("All");
-    setBudget(0);
-  };
-
   return (
-    <section id="properties" className="relative bg-cream py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              Handpicked listings
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-brand sm:text-[2.6rem]">
-              Homes on our desk right now
-            </h2>
-            <p className="mt-3 text-ink/65">
-              A small, honest selection of flats across Karanjade and Panvel.
-              Filter by size or budget — then call us for a site visit.
-            </p>
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4">
+        {/* Collections Section */}
+        <div className="mb-16">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-3xl font-bold">We&apos;ve got properties for everyone</h2>
+            <Button variant="link" className="text-blue-600">
+              Explore All <ChevronRight className="ml-1 h-4 w-4" />
+            </Button>
           </div>
-          <a
-            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-              "Hi Dream Home, please share the latest property list."
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-brand/20 px-5 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-cream lg:self-auto"
-          >
-            <MessageCircle className="size-4" />
-            Get the full list on WhatsApp
-          </a>
-        </div>
-
-        <div className="mt-9 rounded-2xl border border-border bg-card p-4 shadow-[0_18px_50px_-35px_rgba(6,42,32,0.6)] sm:p-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-            <label className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by project, area or feature"
-                className="h-12 w-full rounded-xl border border-border bg-cream/60 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-gold focus:bg-white"
-              />
-            </label>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {bhkOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setBhk(option)}
-                  className={cn(
-                    "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
-                    bhk === option
-                      ? "border-brand bg-brand text-cream"
-                      : "border-border bg-cream/40 text-ink/70 hover:border-brand/40 hover:text-brand"
-                  )}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="hidden text-ink/40 sm:block">
-                <SlidersHorizontal className="size-4" />
-              </span>
-              <select
-                value={budget}
-                onChange={(e) => setBudget(Number(e.target.value))}
-                className="h-12 w-full rounded-xl border border-border bg-cream/60 px-3 text-sm font-medium text-ink outline-none focus:border-gold lg:w-auto"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {collections.map((collection, index) => (
+              <div
+                key={index}
+                className="relative h-56 rounded-xl overflow-hidden group cursor-pointer"
               >
-                {budgetOptions.map((option, i) => (
-                  <option key={option.label} value={i}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="mt-3 flex items-center justify-between text-xs text-ink/50">
-            <span>
-              Showing {filtered.length} of {properties.length} properties
-            </span>
-            {(query || bhk !== "All" || budget !== 0) && (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1 font-semibold text-brand hover:text-gold"
-              >
-                <X className="size-3.5" /> Clear filters
-              </button>
-            )}
-          </div>
-        </div>
-
-        {filtered.length === 0 ? (
-          <div className="mt-8 flex flex-col items-center rounded-2xl border border-dashed border-brand/20 bg-card px-6 py-16 text-center">
-            <span className="grid size-14 place-items-center rounded-full bg-sand text-brand">
-              <Search className="size-6" />
-            </span>
-            <h3 className="mt-4 font-display text-xl font-semibold text-brand">
-              No homes match that combination
-            </h3>
-            <p className="mt-2 max-w-sm text-sm text-ink/60">
-              Try widening the budget or clearing filters. New listings come in
-              every week — we may have something off-market for you.
-            </p>
-            <button
-              type="button"
-              onClick={reset}
-              className="mt-5 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-cream hover:bg-brand-dark"
-            >
-              Show all properties
-            </button>
-          </div>
-        ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((property) => (
-              <article
-                key={property.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_20px_60px_-45px_rgba(6,42,32,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(6,42,32,0.5)]"
-              >
-                <div className="relative overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={property.image}
-                    alt={`${property.title} — ${property.bhk} BHK in ${property.location}`}
-                    loading="lazy"
-                    className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-brand/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-cream backdrop-blur">
-                    {property.status}
-                  </span>
-                  {property.featured && (
-                    <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-brand-dark">
-                      Featured
-                    </span>
-                  )}
-                  <div className="absolute bottom-3 left-3 flex items-baseline gap-1.5">
-                    <span className="font-display text-2xl font-semibold text-white drop-shadow">
-                      {priceLabel(property.price)}
-                    </span>
-                    <span className="text-[0.65rem] font-medium text-white/80">
-                      onwards
-                    </span>
-                  </div>
+                <img
+                  src={collection.image}
+                  alt={collection.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-t ${collection.color} opacity-80`} />
+                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                  <div className="text-2xl font-bold mb-1">{collection.count}</div>
+                  <div className="text-lg font-semibold">{collection.title}</div>
+                  <Button variant="ghost" size="sm" className="text-white hover:text-white hover:bg-white/20 w-fit mt-2 px-2">
+                    Explore <ChevronRight className="ml-1 h-4 w-4" />
+                  </Button>
                 </div>
-
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-ink/55">
-                    <MapPin className="size-3.5 text-gold" />
-                    {property.location}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-brand">
-                    {property.title}
-                  </h3>
-
-                  <div className="mt-4 grid grid-cols-3 divide-x divide-border rounded-xl bg-cream/70 py-2.5 text-center">
-                    <span className="flex flex-col items-center gap-1 text-xs font-medium text-ink/70">
-                      <BedDouble className="size-4 text-brand" />
-                      {property.bhk} BHK
-                    </span>
-                    <span className="flex flex-col items-center gap-1 text-xs font-medium text-ink/70">
-                      <Bath className="size-4 text-brand" />
-                      {property.baths} Bath
-                    </span>
-                    <span className="flex flex-col items-center gap-1 text-xs font-medium text-ink/70">
-                      <Maximize className="size-4 text-brand" />
-                      {property.area} sq.ft
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelected(property)}
-                    className="mt-4 flex w-full items-center justify-between rounded-xl border border-brand/15 px-4 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-cream"
-                  >
-                    View details
-                    <ArrowRight className="size-4" />
-                  </button>
-                </div>
-              </article>
+              </div>
             ))}
           </div>
-        )}
+        </div>
+
+        {/* Featured Properties */}
+        <div className="mb-12">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-3xl font-bold mb-2">Featured Properties</h2>
+              <p className="text-gray-600">Handpicked properties for you</p>
+            </div>
+            <Button variant="outline">
+              View All Properties
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {propertyData.map((property) => (
+              <div
+                key={property.id}
+                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                {/* Image */}
+                <div className="relative h-56 overflow-hidden">
+                  <img
+                    src={property.image}
+                    alt={property.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <button className="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-red-50 transition-colors">
+                    <Heart className="h-5 w-5 text-gray-600 hover:text-red-500" />
+                  </button>
+                  {property.featured && (
+                    <Badge className="absolute top-3 left-3 bg-blue-600">
+                      <Star className="h-3 w-3 mr-1" fill="white" />
+                      Featured
+                    </Badge>
+                  )}
+                  {property.readyToMove && (
+                    <Badge className="absolute bottom-3 left-3 bg-green-600">
+                      Ready to Move
+                    </Badge>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="p-5">
+                  <div className="flex items-start justify-between mb-2">
+                    <h3 className="font-bold text-lg line-clamp-2 flex-1">
+                      {property.title}
+                    </h3>
+                  </div>
+
+                  <div className="flex items-center text-gray-600 text-sm mb-3">
+                    <MapPin className="h-4 w-4 mr-1 flex-shrink-0" />
+                    <span className="line-clamp-1">{property.location}</span>
+                  </div>
+
+                  {/* Property Details */}
+                  <div className="flex items-center gap-4 text-sm text-gray-600 mb-4 pb-4 border-b">
+                    <div className="flex items-center gap-1">
+                      <Bed className="h-4 w-4" />
+                      <span>{property.bhk} BHK</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Bath className="h-4 w-4" />
+                      <span>{property.bathrooms} Bath</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Square className="h-4 w-4" />
+                      <span>{property.area}</span>
+                    </div>
+                  </div>
+
+                  {/* Price and CTA */}
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        {property.price}
+                      </div>
+                      <div className="text-xs text-gray-500">{property.type}</div>
+                    </div>
+                    <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+                      View Details
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Property Stats Banner */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-8 text-white">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+              <div className="text-4xl font-bold mb-2">25,000+</div>
+              <div className="text-blue-100">Properties Listed</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold mb-2">15,000+</div>
+              <div className="text-blue-100">Happy Customers</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="text-blue-100">Verified Agents</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold mb-2">50+</div>
+              <div className="text-blue-100">Cities Covered</div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <Dialog
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelected(null);
-        }}
-      >
-        <DialogContent className="max-h-[92vh] w-[calc(100%-1.5rem)] max-w-2xl gap-0 overflow-y-auto border-border bg-card p-0 sm:rounded-3xl">
-          {selected && (
-            <>
-              <div className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={selected.image}
-                  alt={`${selected.title} — ${selected.bhk} BHK in ${selected.location}`}
-                  className="h-56 w-full object-cover sm:h-64"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <span className="rounded-full bg-gold px-3 py-1 text-[0.62rem] font-bold uppercase tracking-wide text-brand-dark">
-                    {selected.status}
-                  </span>
-                  <DialogTitle className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
-                    {selected.title}
-                  </DialogTitle>
-                  <DialogDescription className="flex items-center gap-1.5 text-sm text-white/80">
-                    <MapPin className="size-3.5" />
-                    {selected.location}
-                  </DialogDescription>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/45">
-                      All-inclusive price
-                    </p>
-                    <p className="font-display text-3xl font-semibold text-brand">
-                      {priceLabel(selected.price)}
-                      <span className="ml-1 text-sm font-medium text-ink/50">
-                        onwards
-                      </span>
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    {selected.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-sand px-3 py-1 text-xs font-medium text-brand"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border py-3 text-center">
-                  <div>
-                    <p className="text-[0.65rem] uppercase tracking-wide text-ink/45">
-                      Configuration
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-brand">
-                      {selected.bhk} BHK
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[0.65rem] uppercase tracking-wide text-ink/45">
-                      Carpet area
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-brand">
-                      {selected.area} sq.ft
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[0.65rem] uppercase tracking-wide text-ink/45">
-                      Bathrooms
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-brand">
-                      {selected.baths}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="mt-5 text-sm leading-relaxed text-ink/70">
-                  {selected.description}
-                </p>
-
-                <div className="mt-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/45">
-                    Amenities
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {selected.amenities.map((amenity) => (
-                      <span
-                        key={amenity}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-cream/60 px-3 py-1.5 text-xs font-medium text-ink/75"
-                      >
-                        <Check className="size-3 text-brand" />
-                        {amenity}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                  <a
-                    href={waLink(selected)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-cream transition-colors hover:bg-brand-dark"
-                  >
-                    <MessageCircle className="size-4" />
-                    Enquire on WhatsApp
-                  </a>
-                  <a
-                    href={`tel:${site.phoneRaw}`}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-brand/20 px-5 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
-                  >
-                    <Phone className="size-4" />
-                    {site.phoneDisplay}
-                  </a>
-                </div>
-                <p className="mt-3 text-center text-[0.7rem] text-ink/45">
-                  Site visits available all seven days. Prices are indicative and
-                  subject to availability.
-                </p>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }
